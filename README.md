@@ -2,6 +2,8 @@
 
 An encrypted net worth tracker for two people: fixed deposits, Indian and US stocks, mutual funds, gold, cash and property, in rupees and dollars.
 
+**[Try the live demo](https://ledger-production-4eda5b08.up.railway.app)**. One click opens your own temporary ledger with made-up numbers.
+
 ![Ledger overview: net worth, trend and allocation against targets](public/demo/overview-light.webp)
 
 ## Why I built it
