@@ -1,0 +1,6 @@
+Symbol,Name,Quantity,($) Cost Price,($) Invested Value,($) Market Price,($) Market Value,($) Unrealized Returns,Broker
+DIS,Walt Disney,2.5,180.25,450.625,230.10,575.25,124.625,INDMONEY GLOBAL
+PFE,Pfizer,1e-09,150.5,0,330.2,0,0,INDMONEY GLOBAL
+IWM,"iShares Trust, Russell 2000 ETF",1.75,480.5,840.875,610.4,1068.2,227.325,INDMONEY GLOBAL
+JNJ,Johnson & Johnson,12.345678901,95.123456789,1174.36,180.5,2228.39,1054.03,INDMONEY GLOBAL
+F,Ford Motor,1e-09,22.5,0,30.1,0,0,INDMONEY GLOBAL

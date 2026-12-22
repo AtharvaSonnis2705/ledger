@@ -1,0 +1,8 @@
+#!/bin/sh
+# Refuse to commit anything that could contain real money data.
+bad=$(git diff --cached --name-only | grep -E '(^|/)data/|\.db($|-)|\.csv$|\.pdf$|\.xlsx?$|\.ledgerbackup$' | grep -v '^tests/fixtures/')
+if [ -n "$bad" ]; then
+  echo "Blocked: these files may contain private financial data:"
+  echo "$bad"
+  exit 1
+fi

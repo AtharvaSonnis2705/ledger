@@ -1,0 +1,254 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens ----------
+   Calm, warm neutrals. One accent (deep teal). Green/red only for gains and losses. */
+:root {
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --surface-2: #f3f2ee;
+  --ink: #1a1a17;
+  --ink-2: #3d3d38;
+  --muted: #5e5e57;
+  --faint: #727168; /* 4.6:1 on bg: passes WCAG AA */
+  --rule: #e7e6e0;
+  --rule-strong: #d6d5cd;
+  --accent: #0f6e6e;
+  --accent-hover: #0b5a5a;
+  --accent-ink: #ffffff;
+  --accent-soft: #e3f0ef;
+  --gain: #1e7b4f;
+  --gain-soft: #e6f2ea;
+  --loss: #b3261e;
+  --loss-soft: #f8e7e5;
+  --warn: #8a5a00;
+  --warn-soft: #fbf1dc;
+  --chart-1: #0f6e6e;
+  --chart-2: #6f8f3a;
+  --chart-3: #a8742c;
+  --chart-4: #4f6d8f;
+  --chart-5: #8c6a8a;
+  --chart-6: #8a8a80;
+  --sip-1: #c4654a;
+  --sip-2: #3b82a6;
+  --sip-3: #a88a1f;
+  --sip-4: #b3577a;
+  --focus: #0f6e6e;
+  --shadow-pop: 0 12px 32px -12px rgb(26 26 23 / 0.25), 0 2px 6px rgb(26 26 23 / 0.06);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111110;
+    --surface: #1a1a18;
+    --surface-2: #222220;
+    --ink: #ededE8;
+    --ink-2: #cfcfc8;
+    --muted: #a6a69e;
+    --faint: #8c8c84; /* 5.1:1 on bg */
+    --rule: #2a2a27;
+    --rule-strong: #3a3a36;
+    --accent: #3fa7a3;
+    --accent-hover: #5bbab6;
+    --accent-ink: #0b1414;
+    --accent-soft: #16302f;
+    --gain: #5cb98a;
+    --gain-soft: #17291f;
+    --loss: #e5776f;
+    --loss-soft: #321b19;
+    --warn: #e0b356;
+    --warn-soft: #2e2512;
+    --chart-1: #3fa7a3;
+    --chart-2: #9cbc63;
+    --chart-3: #d2a160;
+    --chart-4: #7e9cc0;
+    --chart-5: #b993b6;
+    --chart-6: #8a8a80;
+    --sip-1: #e08a70;
+    --sip-2: #6fb3d2;
+    --sip-3: #d9c060;
+    --sip-4: #d987a5;
+    --focus: #5bbab6;
+    --shadow-pop: 0 16px 40px -12px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.3);
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-gain: var(--gain);
+  --color-gain-soft: var(--gain-soft);
+  --color-loss: var(--loss);
+  --color-loss-soft: var(--loss-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --font-sans: var(--font-sans-face);
+  --font-mono: var(--font-mono-face);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+[id] {
+  scroll-margin-top: 88px; /* clears the sticky header */
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Numbers: tabular figures so columns line up digit for digit. */
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum", "ss01";
+}
+.mono {
+  font-family: var(--font-mono-face), ui-monospace, monospace;
+}
+/* Grid children may shrink below their content width (prevents phone overflow). */
+.grid > * {
+  min-width: 0;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hide-amounts mode: blur every money figure, keep percentages readable. */
+html.hide-amounts .amt {
+  filter: blur(7px);
+  user-select: none;
+  transition: filter 150ms var(--ease-out-soft);
+}
+.amt {
+  transition: filter 150ms var(--ease-out-soft);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+/* Row flash after add/edit */
+@keyframes flash-row {
+  0% { background: var(--accent-soft); }
+  100% { background: transparent; }
+}
+.flash {
+  animation: flash-row 1.4s var(--ease-out-soft);
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+.fade-up {
+  animation: fade-up 220ms var(--ease-out-soft) both;
+}
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-2) 0, var(--rule) 50%, var(--surface-2) 100%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s linear infinite;
+  border-radius: 6px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+/* Sheet (side panel) motion */
+@keyframes sheet-in {
+  from { transform: translateX(24px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes sheet-in-up {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.sheet-panel {
+  animation: sheet-in-up 220ms var(--ease-out-soft);
+}
+@media (min-width: 768px) {
+  .sheet-panel {
+    animation: sheet-in 220ms var(--ease-out-soft);
+  }
+}
+.sheet-overlay {
+  animation: overlay-in 180ms var(--ease-out-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Native inputs follow the theme */
+input,
+select,
+textarea {
+  color: var(--ink);
+}
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.55;
+}
+@media (prefers-color-scheme: dark) {
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+  }
+}
+input[type="number"]::-webkit-inner-spin-button {
+  display: none;
+}

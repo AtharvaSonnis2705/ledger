@@ -1,0 +1,13 @@
+.git
+.githooks
+.claude
+.next*
+node_modules
+data
+docs
+tests
+test-results
+playwright-report
+*.db
+*.ledgerbackup
+.env*
